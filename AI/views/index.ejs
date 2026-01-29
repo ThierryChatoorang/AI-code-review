@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Reviewer 🤖</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Code Reviewer</h1>
+            <p class="subtitle">Upload je code en krijg directe feedback van AI</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="codeFile" name="codefile" accept=".js,.jsx,.ts,.tsx,.py,.java,.cpp,.c,.cs,.php,.rb,.go" required>
+                        <label for="codeFile" class="file-upload-label">
+                            <span class="upload-icon">📁</span>
+                            <span class="upload-text">Klik om code bestand te selecteren</span>
+                            <span class="upload-hint">Ondersteunde formaten: JS, Python, Java, C++, en meer</span>
+                        </label>
+                    </div>
+
+                    <div class="language-select">
+                        <label for="language">Programmeertaal (optioneel):</label>
+                        <select id="language" name="language">
+                            <option value="">Auto-detecteren</option>
+                            <option value="JavaScript">JavaScript</option>
+                            <option value="Python">Python</option>
+                            <option value="Java">Java</option>
+                            <option value="C++">C++</option>
+                            <option value="TypeScript">TypeScript</option>
+                            <option value="PHP">PHP</option>
+                            <option value="Ruby">Ruby</option>
+                            <option value="Go">Go</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <span class="btn-text">Analyseer Code</span>
+                        <span class="btn-icon">🚀</span>
+                    </button>
+                </form>
+
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>AI analyseert je code...</p>
+                </div>
+
+                <div id="error" class="error" style="display: none;"></div>
+            </div>
+
+            <div class="features">
+                <h2>✨ Wat doet deze tool?</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">🐛</span>
+                        <h3>Bug Detection</h3>
+                        <p>Vindt potentiële bugs en problemen in je code</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🔒</span>
+                        <h3>Security Check</h3>
+                        <p>Identificeert security vulnerabilities</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">⚡</span>
+                        <h3>Performance Tips</h3>
+                        <p>Suggesties voor betere performance</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">📚</span>
+                        <h3>Best Practices</h3>
+                        <p>Controleert op coding standards</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Gemaakt met ❤️ voor Techniek College Rotterdam</p>
+        </footer>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

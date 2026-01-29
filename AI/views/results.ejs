@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse Resultaten - <%= report.filename %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Analyse Resultaten</h1>
+            <a href="/" class="back-link">← Terug naar home</a>
+        </header>
+
+        <main class="results-page">
+            <!-- File Info -->
+            <section class="card">
+                <h2>📁 Bestand Informatie</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>Bestandsnaam:</strong>
+                        <span><%= report.filename %></span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Taal:</strong>
+                        <span><%= report.language %></span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Analyse tijd:</strong>
+                        <span><%= new Date(report.timestamp).toLocaleString('nl-NL') %></span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Code Score:</strong>
+                        <span class="score score-<%= report.analysis.score >= 7 ? 'high' : report.analysis.score >= 4 ? 'medium' : 'low' %>">
+                            <%= report.analysis.score %>/10
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="card">
+                <h2>📈 Code Statistieken</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-value"><%= report.stats.totalLines %></span>
+                        <span class="stat-label">Totaal regels</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value"><%= report.stats.codeLines %></span>
+                        <span class="stat-label">Code regels</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value"><%= report.stats.commentLines %></span>
+                        <span class="stat-label">Comment regels</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value"><%= report.stats.functionCount %></span>
+                        <span class="stat-label">Functies</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value"><%= report.stats.cyclomaticComplexity %></span>
+                        <span class="stat-label">Complexiteit</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value"><%= report.stats.commentRatio %>%</span>
+                        <span class="stat-label">Comment ratio</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summary -->
+            <section class="card">
+                <h2>📝 Samenvatting</h2>
+                <p class="summary"><%= report.analysis.summary %></p>
+            </section>
+
+            <!-- Feedback Sections -->
+            <% if (report.analysis.feedback.bugs && report.analysis.feedback.bugs.length > 0) { %>
+            <section class="card feedback-section">
+                <h2>🐛 Bugs & Problemen</h2>
+                <ul class="feedback-list">
+                    <% report.analysis.feedback.bugs.forEach(bug => { %>
+                    <li><%= bug %></li>
+                    <% }); %>
+                </ul>
+            </section>
+            <% } %>
+
+            <% if (report.analysis.feedback.security && report.analysis.feedback.security.length > 0) { %>
+            <section class="card feedback-section">
+                <h2>🔒 Security Issues</h2>
+                <ul class="feedback-list">
+                    <% report.analysis.feedback.security.forEach(issue => { %>
+                    <li><%= issue %></li>
+                    <% }); %>
+                </ul>
+            </section>
+            <% } %>
+
+            <% if (report.analysis.feedback.performance && report.analysis.feedback.performance.length > 0) { %>
+            <section class="card feedback-section">
+                <h2>⚡ Performance</h2>
+                <ul class="feedback-list">
+                    <% report.analysis.feedback.performance.forEach(tip => { %>
+                    <li><%= tip %></li>
+                    <% }); %>
+                </ul>
+            </section>
+            <% } %>
+
+            <% if (report.analysis.feedback.bestPractices && report.analysis.feedback.bestPractices.length > 0) { %>
+            <section class="card feedback-section">
+                <h2>📚 Best Practices</h2>
+                <ul class="feedback-list">
+                    <% report.analysis.feedback.bestPractices.forEach(practice => { %>
+                    <li><%= practice %></li>
+                    <% }); %>
+                </ul>
+            </section>
+            <% } %>
+
+            <% if (report.analysis.feedback.readability && report.analysis.feedback.readability.length > 0) { %>
+            <section class="card feedback-section">
+                <h2>👁️ Leesbaarheid</h2>
+                <ul class="feedback-list">
+                    <% report.analysis.feedback.readability.forEach(tip => { %>
+                    <li><%= tip %></li>
+                    <% }); %>
+                </ul>
+            </section>
+            <% } %>
+
+            <!-- Code Comparison -->
+            <section class="card">
+                <h2>🔄 Code Vergelijking</h2>
+                <div class="code-comparison">
+                    <div class="code-block">
+                        <h3>Originele Code</h3>
+                        <pre><code><%= report.originalCode %></code></pre>
+                    </div>
+                    <div class="code-block">
+                        <h3>Verbeterde Code</h3>
+                        <pre><code><%= report.improvedCode %></code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <div class="actions">
+                <button onclick="window.print()" class="btn-action">🖨️ Print Report</button>
+                <button onclick="downloadJSON()" class="btn-action">💾 Download JSON</button>
+                <a href="/" class="btn-action">🔄 Nieuwe Analyse</a>
+            </div>
+        </main>
+
+        <footer>
+            <p>Gemaakt met ❤️ voor Techniek College Rotterdam</p>
+        </footer>
+    </div>
+
+    <script>
+        const reportData = JSON.parse('<%- JSON.stringify(report) %>');
+        const downloadLink = document.createElement('a');
+
+        function downloadJSON() {
+            const dataStr = JSON.stringify(reportData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            downloadLink.href = url;
+            downloadLink.download = `report-${reportData.id}.json`;
+            downloadLink.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
